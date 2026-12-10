@@ -12,8 +12,11 @@ import {
   SlidersHorizontal,
   Watch,
 } from "lucide-react";
+import { MotionConfig } from "motion/react";
 import { GoalPreviewSection } from "@/components/GoalPreviewSection";
 import { InteractiveLapSimulator } from "@/components/InteractiveLapSimulator";
+import { PoolCausticsBackdrop } from "@/components/PoolCausticsBackdrop";
+import { SpotlightSurface } from "@/components/SpotlightCard";
 import { SwolfCssLab } from "@/components/SwolfCssLab";
 import {
   Accordion,
@@ -230,16 +233,10 @@ export function LapPulseLanding() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative overflow-x-clip">
-      {/* Subtle abyssal water light falloff */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-[540px]"
-        style={{
-          background:
-            "radial-gradient(58% 58% at 50% 0%, rgba(56, 189, 248, 0.13) 0%, rgba(5, 7, 11, 0) 100%)",
-        }}
-      />
+      {/* Living underwater pool caustics light field (pauses offscreen & obeys reduced-motion) */}
+      <PoolCausticsBackdrop />
 
       {/* Sticky Navigation Header */}
       <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md">
@@ -417,83 +414,87 @@ export function LapPulseLanding() {
           )}
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <Card className="flex flex-col justify-between border-border bg-card">
-              <CardHeader>
-                <CardTitle className="text-base">{t.planYearName}</CardTitle>
-                <div className="flex items-baseline gap-2 pt-2">
-                  <span className="font-mono text-4xl font-extrabold text-foreground tabular-nums">
-                    {t.planYearPrice}
-                  </span>
-                  <span className="text-xs text-muted-foreground">{t.planYearUnit}</span>
-                </div>
-                <CardDescription className="pt-2 text-xs leading-relaxed">
-                  {t.planYearDesc}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-2.5 text-xs text-foreground/80">
-                <Separator className="mb-1" />
-                {t.planYearBullets.map((b) => (
-                  <div key={b} className="flex items-center gap-2">
-                    <span className="size-1.5 rounded-full bg-sky-400" />
-                    <span>{b}</span>
+            <SpotlightSurface>
+              <Card className="flex h-full flex-col justify-between border-border bg-card">
+                <CardHeader>
+                  <CardTitle className="text-base">{t.planYearName}</CardTitle>
+                  <div className="flex items-baseline gap-2 pt-2">
+                    <span className="font-mono text-4xl font-extrabold text-foreground tabular-nums">
+                      {t.planYearPrice}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{t.planYearUnit}</span>
                   </div>
-                ))}
-              </CardContent>
-              <CardFooter className="pt-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="lg"
-                  className="h-10 w-full rounded-full font-semibold"
-                  disabled={checkoutBusy !== null}
-                  onClick={() => startCheckout("pro_yearly")}
-                >
-                  {checkoutBusy === "pro_yearly" ? t.payLoading : t.payCta}
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
-              </CardFooter>
-            </Card>
+                  <CardDescription className="pt-2 text-xs leading-relaxed">
+                    {t.planYearDesc}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-2.5 text-xs text-foreground/80">
+                  <Separator className="mb-1" />
+                  {t.planYearBullets.map((b) => (
+                    <div key={b} className="flex items-center gap-2">
+                      <span className="size-1.5 rounded-full bg-sky-400" />
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </CardContent>
+                <CardFooter className="pt-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="lg"
+                    className="h-10 w-full rounded-full font-semibold"
+                    disabled={checkoutBusy !== null}
+                    onClick={() => startCheckout("pro_yearly")}
+                  >
+                    {checkoutBusy === "pro_yearly" ? t.payLoading : t.payCta}
+                    <ArrowRight data-icon="inline-end" />
+                  </Button>
+                </CardFooter>
+              </Card>
+            </SpotlightSurface>
 
-            <Card className="flex flex-col justify-between border-sky-400/40 bg-[#0D1623]">
-              <CardHeader>
-                <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="text-base">{t.planLifeName}</CardTitle>
-                  <Badge className="border border-sky-400/35 bg-sky-400/15 text-sky-300">
-                    {t.planLifeBadge}
-                  </Badge>
-                </div>
-                <div className="flex items-baseline gap-2 pt-2">
-                  <span className="font-mono text-4xl font-extrabold text-foreground tabular-nums">
-                    {t.planLifePrice}
-                  </span>
-                  <span className="text-xs text-muted-foreground">{t.planLifeUnit}</span>
-                </div>
-                <CardDescription className="pt-2 text-xs leading-relaxed">
-                  {t.planLifeDesc}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-2.5 text-xs text-foreground/85">
-                <Separator className="mb-1" />
-                {t.planLifeBullets.map((b) => (
-                  <div key={b} className="flex items-center gap-2">
-                    <span className="size-1.5 rounded-full bg-emerald-400" />
-                    <span>{b}</span>
+            <SpotlightSurface borderBeam spotlightColor="rgba(56, 189, 248, 0.16)">
+              <Card className="flex h-full flex-col justify-between border-transparent bg-[#0D1623]">
+                <CardHeader>
+                  <div className="flex items-center justify-between gap-2">
+                    <CardTitle className="text-base">{t.planLifeName}</CardTitle>
+                    <Badge className="border border-sky-400/35 bg-sky-400/15 text-sky-300">
+                      {t.planLifeBadge}
+                    </Badge>
                   </div>
-                ))}
-              </CardContent>
-              <CardFooter className="pt-2">
-                <Button
-                  type="button"
-                  size="lg"
-                  className="h-10 w-full rounded-full font-bold"
-                  disabled={checkoutBusy !== null}
-                  onClick={() => startCheckout("pro_lifetime")}
-                >
-                  {checkoutBusy === "pro_lifetime" ? t.payLoading : t.payCta}
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
-              </CardFooter>
-            </Card>
+                  <div className="flex items-baseline gap-2 pt-2">
+                    <span className="font-mono text-4xl font-extrabold text-foreground tabular-nums">
+                      {t.planLifePrice}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{t.planLifeUnit}</span>
+                  </div>
+                  <CardDescription className="pt-2 text-xs leading-relaxed">
+                    {t.planLifeDesc}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-2.5 text-xs text-foreground/85">
+                  <Separator className="mb-1" />
+                  {t.planLifeBullets.map((b) => (
+                    <div key={b} className="flex items-center gap-2">
+                      <span className="size-1.5 rounded-full bg-emerald-400" />
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </CardContent>
+                <CardFooter className="pt-2">
+                  <Button
+                    type="button"
+                    size="lg"
+                    className="h-10 w-full rounded-full font-bold"
+                    disabled={checkoutBusy !== null}
+                    onClick={() => startCheckout("pro_lifetime")}
+                  >
+                    {checkoutBusy === "pro_lifetime" ? t.payLoading : t.payCta}
+                    <ArrowRight data-icon="inline-end" />
+                  </Button>
+                </CardFooter>
+              </Card>
+            </SpotlightSurface>
           </div>
         </section>
 
@@ -546,5 +547,6 @@ export function LapPulseLanding() {
         </div>
       </footer>
     </div>
+    </MotionConfig>
   );
 }

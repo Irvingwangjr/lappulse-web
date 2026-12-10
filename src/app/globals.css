@@ -69,3 +69,54 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Subtle perimeter border beam & one-shot lap-fix confirmation sweep */
+@keyframes border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lap-confirm-sweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+.border-beam-ring {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 285deg,
+    rgba(56, 189, 248, 0.65) 325deg,
+    rgba(52, 211, 153, 0.7) 348deg,
+    transparent 360deg
+  );
+  animation: border-beam-spin 7s linear infinite;
+}
+
+.lap-confirm-beam {
+  animation: lap-confirm-sweep 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-ring {
+    animation: none;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(52, 211, 153, 0.25));
+  }
+  .lap-confirm-beam {
+    animation: none;
+    opacity: 0;
+  }
+}
