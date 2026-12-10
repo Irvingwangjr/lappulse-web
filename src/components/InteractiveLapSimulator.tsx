@@ -211,7 +211,7 @@ export function InteractiveLapSimulator({ lang }: Props) {
           </div>
         </CardContent>
 
-        <CardFooter className="flex flex-col gap-3 border-t border-white/10 pt-4">
+        <CardFooter className="flex flex-col gap-3 border-t border-white/10 bg-[#0D182A] pt-4">
           <div className="flex w-full items-center gap-2">
             <Button
               type="button"
