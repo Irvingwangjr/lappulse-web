@@ -3,6 +3,19 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { ArrowLeft, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 export function SandboxCheckoutClient() {
   const searchParams = useSearchParams();
@@ -55,60 +68,77 @@ export function SandboxCheckoutClient() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-5 py-16">
-      <div className="rounded-2xl border border-white/10 bg-[#0B1018] p-7">
-        <div className="flex items-center justify-between gap-2">
-          <h1 className="text-xl font-bold text-white">Creem Sandbox Checkout</h1>
-          <span className="rounded-full border border-sky-400/35 bg-sky-400/10 px-3 py-1 font-mono text-xs font-semibold text-sky-300">
-            {plan}
-          </span>
-        </div>
-
-        <p className="mt-3 text-sm leading-relaxed text-white/65">
-          由于当前环境变量未配置真实 <code className="font-mono text-white/90">CREEM_API_KEY</code>，
-          <code className="font-mono text-white/90">POST /api/checkout</code> 自动生成了带 HMAC-SHA256
-          签名的沙箱结账会话。点击下方按钮可直接触发真实{" "}
-          <code className="font-mono text-white/90">POST /api/webhook/creem</code> 验签回调。
-        </p>
-
-        <div className="mt-5 rounded-xl border border-white/10 bg-black/40 p-4 font-mono text-xs text-white/75">
-          <div>session_id: {session}</div>
-          <div className="mt-1 truncate">creem-signature: {sig || "—"}</div>
-        </div>
-
-        {error && (
-          <div className="mt-4 rounded-xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
-            {error}
+      <Card className="border-border bg-card shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+        <CardHeader className="flex flex-row items-center justify-between gap-2">
+          <div className="flex flex-col gap-1">
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <ShieldCheck className="size-5 text-sky-400" />
+              <span>Creem Sandbox Checkout</span>
+            </CardTitle>
+            <CardDescription className="text-xs">
+              HMAC-SHA256 Webhook Fulfillment Verification
+            </CardDescription>
           </div>
-        )}
+          <Badge className="border border-sky-400/35 bg-sky-400/15 font-mono text-xs text-sky-300">
+            {plan}
+          </Badge>
+        </CardHeader>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <button
+        <CardContent className="flex flex-col gap-5">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            由于当前未配置真实 <code className="font-mono text-foreground">CREEM_API_KEY</code>，
+            <code className="font-mono text-foreground">POST /api/checkout</code> 自动生成了带 HMAC-SHA256
+            签名的沙箱结账会话。点击下方按钮可直接触发真实{" "}
+            <code className="font-mono text-foreground">POST /api/webhook/creem</code> 验签并下发权益回执。
+          </p>
+
+          <div className="rounded-xl border border-border bg-black/40 p-4 font-mono text-xs text-foreground/80">
+            <div>session_id: {session}</div>
+            <div className="mt-1 truncate">creem-signature: {sig || "—"}</div>
+          </div>
+
+          {error && (
+            <Alert variant="destructive">
+              <AlertDescription className="text-xs">{error}</AlertDescription>
+            </Alert>
+          )}
+
+          {receipt && (
+            <div className="flex flex-col gap-2">
+              <Separator />
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                <CheckCircle2 className="size-4" />
+                <span>/api/webhook/creem 实时返回（HMAC-SHA256 Verified）</span>
+              </div>
+              <pre className="overflow-x-auto rounded-xl border border-emerald-400/25 bg-emerald-950/25 p-4 font-mono text-xs text-emerald-200">
+                {receipt}
+              </pre>
+            </div>
+          )}
+        </CardContent>
+
+        <CardFooter className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
+          <Button
             type="button"
+            size="lg"
+            className="rounded-full font-bold"
             disabled={busy || Boolean(receipt)}
             onClick={triggerWebhook}
-            className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#05070B] transition hover:bg-sky-200 disabled:opacity-50"
           >
-            {busy ? "正在验证 Webhook 签名…" : receipt ? "Webhook 验签通过 ✓" : "模拟支付成功并回调 Webhook"}
-          </button>
-          <Link
-            href="/"
-            className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white/80 transition hover:border-white/35 hover:text-white"
+            {receipt && <CheckCircle2 data-icon="inline-start" />}
+            {busy ? "正在验证 Webhook 签名…" : receipt ? "Webhook 验签通过" : "模拟支付成功并回调 Webhook"}
+          </Button>
+          <Button
+            variant="outline"
+            size="lg"
+            className="rounded-full"
+            render={<Link href="/" />}
           >
+            <ArrowLeft data-icon="inline-start" />
             返回首页
-          </Link>
-        </div>
-
-        {receipt && (
-          <div className="mt-6">
-            <div className="mb-2 text-xs font-semibold text-emerald-300">
-              /api/webhook/creem 实时返回（HMAC-SHA256 Verified）：
-            </div>
-            <pre className="overflow-x-auto rounded-xl border border-emerald-400/25 bg-emerald-950/25 p-4 font-mono text-xs text-emerald-200">
-              {receipt}
-            </pre>
-          </div>
-        )}
-      </div>
+          </Button>
+        </CardFooter>
+      </Card>
     </main>
   );
 }

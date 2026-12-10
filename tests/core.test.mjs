@@ -2,13 +2,19 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import test from "node:test";
 
-// Lightweight unit test verifying core SWOLF/pace math & Creem HMAC-SHA256 invariants
+// Lightweight unit test verifying core SWOLF, CSS threshold & Creem HMAC-SHA256 invariants
 function calcSwolf(poolMeters, lapSeconds, strokes) {
   const swolf = Math.round(lapSeconds + strokes);
   const lapsPer100 = poolMeters === 22.86 ? 4 : 100 / poolMeters;
   const pace100 = Math.round(lapSeconds * lapsPer100);
   const dps = Number((poolMeters / strokes).toFixed(2));
   return { swolf, pace100, dps };
+}
+
+function calcCss(t400, t200) {
+  const diff = t400 - t200;
+  if (diff <= 60 || t200 < 80 || t400 < 180) return { valid: false, css100: 0 };
+  return { valid: true, css100: Math.round(diff / 2) };
 }
 
 test("SWOLF, 100m active pace, and DPS calculation match LapPulse iOS formula", () => {
@@ -21,6 +27,16 @@ test("SWOLF, 100m active pace, and DPS calculation match LapPulse iOS formula", 
   assert.equal(longCourse.swolf, 86);
   assert.equal(longCourse.pace100, 104); // 1'44"/100m
   assert.equal(longCourse.dps, 1.47);
+});
+
+test("CSS 400m/200m threshold pace calculation & invalid input guard", () => {
+  // 400m in 6:40 (400s), 200m in 3:10 (190s) -> diff 210s -> CSS 105s (1'45"/100m)
+  const valid = calcCss(400, 190);
+  assert.equal(valid.valid, true);
+  assert.equal(valid.css100, 105);
+
+  const invalid = calcCss(220, 190);
+  assert.equal(invalid.valid, false);
 });
 
 test("Creem webhook HMAC-SHA256 signing rejects tampered payloads", () => {
