@@ -42,8 +42,8 @@ const PERSONAS: Record<PersonaKey, PersonaSpec> = {
       volume: { zh: "月 / 季 / 年泳量柱图", en: "Month / Quarter / Year Volume" },
     },
     kpis: [
-      { labelZh: "连续打卡", labelEn: "Week Streak", value: "6 wks", tone: "text-amber-300" },
-      { labelZh: "本月下水", labelEn: "Sessions", value: "11", tone: "text-violet-300" },
+      { labelZh: "连续打卡", labelEn: "Week Streak", value: "6 wks", tone: "text-amber-600 dark:text-amber-300" },
+      { labelZh: "本月下水", labelEn: "Sessions", value: "11", tone: "text-violet-600 dark:text-violet-300" },
       { labelZh: "纯游时长", labelEn: "Active Time", value: "5h 18m", tone: "text-foreground" },
     ],
     accentDot: "bg-violet-400",
@@ -62,8 +62,8 @@ const PERSONAS: Record<PersonaKey, PersonaSpec> = {
       volume: { zh: "周期消耗与泳量趋势", en: "Period Volume & Burn Chart" },
     },
     kpis: [
-      { labelZh: "累计消耗", labelEn: "Active Burn", value: "4,820 kcal", tone: "text-amber-300" },
-      { labelZh: "平均心率", labelEn: "Avg HR", value: "142 bpm", tone: "text-rose-300" },
+      { labelZh: "累计消耗", labelEn: "Active Burn", value: "4,820 kcal", tone: "text-amber-600 dark:text-amber-300" },
+      { labelZh: "平均心率", labelEn: "Avg HR", value: "142 bpm", tone: "text-rose-600 dark:text-rose-300" },
       { labelZh: "纯游时长", labelEn: "Active Time", value: "4h 52m", tone: "text-foreground" },
     ],
     accentDot: "bg-orange-400",
@@ -82,8 +82,8 @@ const PERSONAS: Record<PersonaKey, PersonaSpec> = {
       heatmap: { zh: "打卡热力墙", en: "Consistency Heatmap Wall" },
     },
     kpis: [
-      { labelZh: "纯游配速", labelEn: "Active Pace", value: "1'52\"/100m", tone: "text-sky-400" },
-      { labelZh: "最佳 SWOLF", labelEn: "Best SWOLF", value: "38 ↓", tone: "text-emerald-300" },
+      { labelZh: "纯游配速", labelEn: "Active Pace", value: "1'52\"/100m", tone: "text-sky-600 dark:text-sky-400" },
+      { labelZh: "最佳 SWOLF", labelEn: "Best SWOLF", value: "38 ↓", tone: "text-emerald-600 dark:text-emerald-300" },
       { labelZh: "平均划幅", labelEn: "Avg DPS", value: "1.64 m", tone: "text-foreground" },
     ],
     accentDot: "bg-sky-400",
@@ -102,8 +102,8 @@ const PERSONAS: Record<PersonaKey, PersonaSpec> = {
       heatmap: { zh: "打卡热力墙", en: "Consistency Heatmap Wall" },
     },
     kpis: [
-      { labelZh: "季度蓄量", labelEn: "Quarter Vol", value: "48,500 m", tone: "text-emerald-300" },
-      { labelZh: "均场里程", labelEn: "Avg / Swim", value: "2,425 m", tone: "text-sky-400" },
+      { labelZh: "季度蓄量", labelEn: "Quarter Vol", value: "48,500 m", tone: "text-emerald-600 dark:text-emerald-300" },
+      { labelZh: "均场里程", labelEn: "Avg / Swim", value: "2,425 m", tone: "text-sky-600 dark:text-sky-400" },
       { labelZh: "纯游占比", labelEn: "Active Ratio", value: "84%", tone: "text-foreground" },
     ],
     accentDot: "bg-emerald-400",
@@ -175,7 +175,7 @@ export function GoalPreviewSection({ lang }: Props) {
                 <motion.span
                   layoutId="activeGoalTabPill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg border border-white/15 bg-white/[0.08]"
+                  className="absolute inset-0 rounded-lg border border-sky-500/25 bg-sky-500/12 dark:border-white/15 dark:bg-white/[0.08]"
                 />
               )}
               <span className="relative z-10 flex items-center gap-1.5">
@@ -214,7 +214,7 @@ export function GoalPreviewSection({ lang }: Props) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="grid grid-cols-3 gap-3 rounded-xl border border-white/[0.08] bg-black/30 p-4"
+                  className="grid grid-cols-3 gap-3 rounded-xl border border-border bg-muted/60 p-4"
                 >
                   {p.kpis.map((k) => (
                     <div key={k.labelEn} className="flex flex-col gap-1">
@@ -241,18 +241,18 @@ export function GoalPreviewSection({ lang }: Props) {
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
                       className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-xs font-medium ${
                         idx === 0
-                          ? "border-sky-400/40 bg-sky-400/10 text-foreground"
-                          : "border-white/[0.07] bg-white/[0.02] text-muted-foreground"
+                          ? "border-sky-500/40 bg-sky-500/10 text-foreground"
+                          : "border-border bg-muted/40 text-muted-foreground"
                       }`}
                     >
                       <span className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] text-sky-400/80 tabular-nums">
+                        <span className="font-mono text-[11px] text-sky-600 tabular-nums dark:text-sky-400">
                           {idx + 1}.
                         </span>
                         <span>{isZh ? p.moduleMeta[modId].zh : p.moduleMeta[modId].en}</span>
                       </span>
                       {idx === 0 && (
-                        <Badge variant="secondary" className="font-mono text-[10px] text-sky-300">
+                        <Badge variant="secondary" className="font-mono text-[10px] text-sky-700 dark:text-sky-300">
                           {isZh ? "首屏优先" : "Top Slot"}
                         </Badge>
                       )}
@@ -263,14 +263,14 @@ export function GoalPreviewSection({ lang }: Props) {
             </div>
 
             {/* Right: Animated Visual Widget (Diagonal Ripple Heatmap or Morphing Bars) */}
-            <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-black/30 p-4 lg:col-span-5">
+            <div className="flex flex-col justify-between rounded-xl border border-border bg-muted/60 p-4 lg:col-span-5">
               {p.id === "habit" ? (
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-foreground">
                       {isZh ? "泳训打卡热力墙" : "Swim Consistency Wall"}
                     </span>
-                    <span className="font-mono text-[11px] text-violet-300">
+                    <span className="font-mono text-[11px] font-semibold text-violet-600 dark:text-violet-300">
                       3 / 3 {isZh ? "本周达标" : "wk"}
                     </span>
                   </div>
@@ -290,12 +290,12 @@ export function GoalPreviewSection({ lang }: Props) {
                           }}
                           className={`aspect-square rounded-[4px] ${
                             lvl === 0
-                              ? "bg-white/[0.05]"
+                              ? "bg-slate-200/80 dark:bg-white/[0.06]"
                               : lvl === 1
-                              ? "bg-sky-400/30"
+                              ? "bg-sky-300/70 dark:bg-sky-400/30"
                               : lvl === 2
-                              ? "bg-sky-400/65"
-                              : "bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.4)]"
+                              ? "bg-sky-400 dark:bg-sky-400/65"
+                              : "bg-sky-600 shadow-[0_0_10px_rgba(2,132,199,0.35)] dark:bg-sky-400"
                           }`}
                         />
                       );
@@ -346,11 +346,11 @@ export function GoalPreviewSection({ lang }: Props) {
                         className={`flex-1 rounded-t-sm ${
                           i === p.barHeights.length - 1
                             ? p.id === "fitness"
-                              ? "bg-amber-400"
+                              ? "bg-amber-500 dark:bg-amber-400"
                               : p.id === "triathlon"
-                              ? "bg-emerald-400"
-                              : "bg-sky-400"
-                            : "bg-white/20"
+                              ? "bg-emerald-500 dark:bg-emerald-400"
+                              : "bg-sky-500 dark:bg-sky-400"
+                            : "bg-slate-300 dark:bg-white/20"
                         }`}
                       />
                     ))}

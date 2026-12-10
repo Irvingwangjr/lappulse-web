@@ -32,29 +32,51 @@
   --radius-2xl: calc(var(--radius) + 8px);
 }
 
-:root,
+:root {
+  color-scheme: light;
+  /* Sunlit Poolside Daylight Palette (Apple Fitness / Bevel Crisp Airiness) */
+  --background: #f6faff;
+  --foreground: #091322;
+  --card: #ffffff;
+  --card-foreground: #091322;
+  --popover: #ffffff;
+  --popover-foreground: #091322;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #e8f3ff;
+  --secondary-foreground: #0b2540;
+  --muted: #eef5fc;
+  --muted-foreground: #475569;
+  --accent: #e0f2fe;
+  --accent-foreground: #0369a1;
+  --destructive: #e11d48;
+  --border: rgba(15, 23, 42, 0.1);
+  --input: rgba(15, 23, 42, 0.14);
+  --ring: #0284c7;
+  --radius: 0.75rem;
+}
+
 .dark {
   color-scheme: dark;
-  /* LapPulse Abyssal OLED Semantic Tokens */
-  --background: #05070b;
+  /* Luminous Deep-Water Night Palette (High-Contrast, Never Gloomy) */
+  --background: #08101c;
   --foreground: #f8fafc;
-  --card: #0b1018;
+  --card: #0f1a2b;
   --card-foreground: #f8fafc;
-  --popover: #0d131d;
+  --popover: #111e32;
   --popover-foreground: #f8fafc;
-  --primary: #f8fafc;
-  --primary-foreground: #05070b;
-  --secondary: #121a26;
+  --primary: #38bdf8;
+  --primary-foreground: #041322;
+  --secondary: #16263d;
   --secondary-foreground: #e2e8f0;
-  --muted: #111824;
+  --muted: #132136;
   --muted-foreground: #94a3b8;
-  --accent: #132032;
+  --accent: #182b46;
   --accent-foreground: #f8fafc;
   --destructive: #fb7185;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.14);
+  --border: rgba(148, 163, 184, 0.18);
+  --input: rgba(148, 163, 184, 0.22);
   --ring: #38bdf8;
-  --radius: 0.75rem;
 }
 
 @layer base {
@@ -86,7 +108,7 @@
     opacity: 0;
   }
   25% {
-    opacity: 0.9;
+    opacity: 0.95;
   }
   100% {
     transform: translateX(120%);
@@ -98,9 +120,9 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 285deg,
-    rgba(56, 189, 248, 0.65) 325deg,
-    rgba(52, 211, 153, 0.7) 348deg,
+    transparent 275deg,
+    rgba(2, 132, 199, 0.75) 320deg,
+    rgba(16, 185, 129, 0.8) 348deg,
     transparent 360deg
   );
   animation: border-beam-spin 7s linear infinite;
@@ -113,7 +135,7 @@
 @media (prefers-reduced-motion: reduce) {
   .border-beam-ring {
     animation: none;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(52, 211, 153, 0.25));
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.45), rgba(16, 185, 129, 0.3));
   }
   .lap-confirm-beam {
     animation: none;

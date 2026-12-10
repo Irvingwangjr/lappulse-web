@@ -8,8 +8,10 @@ import {
   ExternalLink,
   HeartHandshake,
   Lock,
+  Moon,
   ShieldCheck,
   SlidersHorizontal,
+  Sun,
   Watch,
 } from "lucide-react";
 import { MotionConfig } from "motion/react";
@@ -190,11 +192,16 @@ const COPY = {
 
 export function LapPulseLanding() {
   const [lang, setLang] = useState<Lang>("zh");
+  const [isDark, setIsDark] = useState<boolean>(false);
   const [healthMode, setHealthMode] = useState<"loading" | "sandbox" | "live" | "error">("loading");
   const [checkoutBusy, setCheckoutBusy] = useState<string | null>(null);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   const t = COPY[lang];
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark);
+  }, [isDark]);
 
   useEffect(() => {
     let active = true;
@@ -235,8 +242,8 @@ export function LapPulseLanding() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="relative overflow-x-clip">
-      {/* Living underwater pool caustics light field (pauses offscreen & obeys reduced-motion) */}
-      <PoolCausticsBackdrop />
+      {/* Living underwater pool caustics light field (strictly z-0 behind content!) */}
+      <PoolCausticsBackdrop isDark={isDark} />
 
       {/* Sticky Navigation Header */}
       <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md">
@@ -247,7 +254,7 @@ export function LapPulseLanding() {
               alt="LapPulse App Icon"
               width={32}
               height={32}
-              className="rounded-lg border border-white/15"
+              className="rounded-lg border border-border shadow-xs"
             />
             <span className="text-base font-bold tracking-[-0.02em] text-foreground">LapPulse</span>
           </a>
@@ -271,6 +278,16 @@ export function LapPulseLanding() {
             <Button
               type="button"
               variant="outline"
+              size="icon-sm"
+              className="rounded-full"
+              onClick={() => setIsDark((d) => !d)}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {isDark ? <Sun /> : <Moon />}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
               size="sm"
               className="rounded-full font-mono text-xs"
               onClick={() => setLang(lang === "zh" ? "en" : "zh")}
@@ -289,7 +306,7 @@ export function LapPulseLanding() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 pb-24 pt-12 sm:px-8 sm:pt-18">
+      <main className="relative z-10 mx-auto max-w-6xl px-5 pb-24 pt-12 sm:px-8 sm:pt-18">
         {/* Hero: Asymmetric Editorial Copy Left + Live Interactive Lap Fixer Simulator Right */}
         <section className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-6 lg:col-span-6">
@@ -453,12 +470,12 @@ export function LapPulseLanding() {
               </Card>
             </SpotlightSurface>
 
-            <SpotlightSurface borderBeam spotlightColor="rgba(56, 189, 248, 0.16)">
-              <Card className="flex h-full flex-col justify-between border-transparent bg-[#0D1623]">
+            <SpotlightSurface borderBeam spotlightColor="rgba(14, 165, 233, 0.16)">
+              <Card className="flex h-full flex-col justify-between border-transparent bg-gradient-to-b from-sky-50/90 to-white dark:from-[#0f1d32] dark:to-[#0c1626]">
                 <CardHeader>
                   <div className="flex items-center justify-between gap-2">
                     <CardTitle className="text-base">{t.planLifeName}</CardTitle>
-                    <Badge className="border border-sky-400/35 bg-sky-400/15 text-sky-300">
+                    <Badge className="border border-sky-500/35 bg-sky-500/12 text-sky-700 dark:border-sky-400/35 dark:bg-sky-400/15 dark:text-sky-300">
                       {t.planLifeBadge}
                     </Badge>
                   </div>

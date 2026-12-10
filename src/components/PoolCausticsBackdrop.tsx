@@ -2,12 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
+interface PoolCausticsBackdropProps {
+  isDark?: boolean;
+}
+
 /**
- * Subtle underwater pool caustics light field confined to the Hero band.
+ * Radiant sunlit pool water caustics behind the Hero (strictly z-0, transparent alpha fade so
+ * it NEVER obscures foreground text or buttons!).
  * - Pauses automatically when scrolled offscreen or tab is hidden
- * - Renders a single static light frame under prefers-reduced-motion
+ * - Renders a serene single static frame under prefers-reduced-motion
  */
-export function PoolCausticsBackdrop() {
+export function PoolCausticsBackdrop({ isDark = false }: PoolCausticsBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -24,7 +29,6 @@ export function PoolCausticsBackdrop() {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      // Deliberately render at 0.5x internal resolution for ultra-soft optical caustics & 120fps low GPU cost
       const scale = 0.5;
       canvas.width = Math.max(320, Math.floor(rect.width * scale));
       canvas.height = Math.max(180, Math.floor(rect.height * scale));
@@ -35,24 +39,36 @@ export function PoolCausticsBackdrop() {
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Soft ambient water depth glow
-      const baseGlow = ctx.createRadialGradient(w * 0.5, 0, 0, w * 0.5, h * 0.1, w * 0.65);
-      baseGlow.addColorStop(0, "rgba(56, 189, 248, 0.13)");
-      baseGlow.addColorStop(0.55, "rgba(14, 165, 233, 0.045)");
-      baseGlow.addColorStop(1, "rgba(5, 7, 11, 0)");
+      // Luminous top pool refraction halo
+      const baseGlow = ctx.createRadialGradient(w * 0.52, 0, 0, w * 0.52, h * 0.15, w * 0.68);
+      if (isDark) {
+        baseGlow.addColorStop(0, "rgba(56, 189, 248, 0.24)");
+        baseGlow.addColorStop(0.5, "rgba(14, 165, 233, 0.09)");
+        baseGlow.addColorStop(1, "rgba(8, 16, 28, 0)");
+      } else {
+        baseGlow.addColorStop(0, "rgba(56, 189, 248, 0.34)");
+        baseGlow.addColorStop(0.5, "rgba(14, 165, 233, 0.13)");
+        baseGlow.addColorStop(1, "rgba(246, 250, 255, 0)");
+      }
       ctx.fillStyle = baseGlow;
       ctx.fillRect(0, 0, w, h);
 
-      // Layered drifting optical caustic light ribbons (subtle underwater refraction)
+      // Layered drifting water-surface caustic light ribbons
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = isDark ? "lighter" : "source-over";
 
-      const waves = [
-        { amp: h * 0.11, freq: 0.0085, speed: 0.42, yBase: h * 0.22, color: "rgba(56, 189, 248, 0.085)", width: 22 },
-        { amp: h * 0.09, freq: 0.0115, speed: -0.34, yBase: h * 0.34, color: "rgba(34, 211, 238, 0.065)", width: 16 },
-        { amp: h * 0.13, freq: 0.0068, speed: 0.28, yBase: h * 0.46, color: "rgba(52, 211, 153, 0.045)", width: 26 },
-        { amp: h * 0.07, freq: 0.014, speed: -0.52, yBase: h * 0.16, color: "rgba(125, 211, 252, 0.055)", width: 12 },
-      ];
+      const waves = isDark
+        ? [
+            { amp: h * 0.11, freq: 0.0085, speed: 0.45, yBase: h * 0.22, color: "rgba(56, 189, 248, 0.14)", width: 22 },
+            { amp: h * 0.09, freq: 0.0115, speed: -0.36, yBase: h * 0.36, color: "rgba(34, 211, 238, 0.11)", width: 16 },
+            { amp: h * 0.12, freq: 0.0068, speed: 0.3, yBase: h * 0.48, color: "rgba(52, 211, 153, 0.08)", width: 24 },
+          ]
+        : [
+            { amp: h * 0.11, freq: 0.0082, speed: 0.45, yBase: h * 0.22, color: "rgba(14, 165, 233, 0.20)", width: 24 },
+            { amp: h * 0.09, freq: 0.0112, speed: -0.36, yBase: h * 0.36, color: "rgba(6, 182, 212, 0.16)", width: 18 },
+            { amp: h * 0.12, freq: 0.0068, speed: 0.3, yBase: h * 0.50, color: "rgba(16, 185, 129, 0.12)", width: 24 },
+            { amp: h * 0.07, freq: 0.014, speed: -0.52, yBase: h * 0.15, color: "rgba(255, 255, 255, 0.65)", width: 10 },
+          ];
 
       for (let i = 0; i < waves.length; i++) {
         const wv = waves[i];
@@ -74,12 +90,15 @@ export function PoolCausticsBackdrop() {
       }
       ctx.restore();
 
-      // Fade cleanly into pure OLED #05070B at bottom edge
-      const fade = ctx.createLinearGradient(0, h * 0.55, 0, h);
-      fade.addColorStop(0, "rgba(5, 7, 11, 0)");
-      fade.addColorStop(1, "rgba(5, 7, 11, 1)");
-      ctx.fillStyle = fade;
+      // Alpha-mask bottom edge smoothly to transparent (NEVER paint opaque dark over content!)
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      const mask = ctx.createLinearGradient(0, h * 0.55, 0, h);
+      mask.addColorStop(0, "rgba(0,0,0,0)");
+      mask.addColorStop(1, "rgba(0,0,0,1)");
+      ctx.fillStyle = mask;
       ctx.fillRect(0, h * 0.55, w, h * 0.45);
+      ctx.restore();
     };
 
     const tick = (now: number) => {
@@ -92,11 +111,12 @@ export function PoolCausticsBackdrop() {
     drawFrame(1.6);
 
     if (prefersReduced) {
-      window.addEventListener("resize", () => {
+      const onResize = () => {
         resize();
         drawFrame(1.6);
-      });
-      return;
+      };
+      window.addEventListener("resize", onResize);
+      return () => window.removeEventListener("resize", onResize);
     }
 
     const observer = new IntersectionObserver(
@@ -134,13 +154,13 @@ export function PoolCausticsBackdrop() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisChange);
     };
-  }, []);
+  }, [isDark]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 h-[560px] w-full"
+      className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] w-full"
     />
   );
 }

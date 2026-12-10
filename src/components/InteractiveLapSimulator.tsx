@@ -57,10 +57,11 @@ export function InteractiveLapSimulator({ lang }: Props) {
 
   return (
     <SpotlightSurface
-      spotlightColor={addedLaps > 0 ? "rgba(52, 211, 153, 0.14)" : "rgba(56, 189, 248, 0.14)"}
-      className="shadow-[0_28px_90px_rgba(0,0,0,0.72)]"
+      spotlightColor={addedLaps > 0 ? "rgba(52, 211, 153, 0.16)" : "rgba(56, 189, 248, 0.16)"}
+      className="shadow-[0_28px_75px_rgba(12,45,86,0.22)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.72)]"
     >
-      <Card className="relative overflow-hidden border-white/10 bg-card">
+      {/* Authentic LapPulse iOS OLED Instrument Card floating cleanly against bright or dark canvas */}
+      <Card className="relative overflow-hidden border-slate-800/90 bg-[#0A1322] text-slate-50">
         {/* One-shot horizontal confirmation light beam on +1 Lap */}
         {pulseCount > 0 && (
           <div
@@ -71,7 +72,7 @@ export function InteractiveLapSimulator({ lang }: Props) {
         )}
 
         <CardHeader className="flex flex-row items-center justify-between gap-2 pb-4">
-          <div className="flex items-center gap-2 text-xs font-medium text-foreground/85">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
             <span className="size-2 rounded-full bg-sky-400" />
             <span>{isZh ? "自由泳 · 50m 池 · Apple Watch" : "Freestyle · 50m · Apple Watch"}</span>
           </div>
@@ -84,7 +85,7 @@ export function InteractiveLapSimulator({ lang }: Props) {
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               >
-                <Badge className="border border-emerald-400/35 bg-emerald-400/15 font-mono text-[11px] text-emerald-300">
+                <Badge className="border border-emerald-400/40 bg-emerald-400/15 font-mono text-[11px] text-emerald-300">
                   <CheckCircle2 className="mr-1 size-3" />
                   {isZh ? `+${addedLaps} 趟已无损补齐` : `+${addedLaps} Lap Fixed`}
                 </Badge>
@@ -97,7 +98,7 @@ export function InteractiveLapSimulator({ lang }: Props) {
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.2 }}
               >
-                <Badge variant="outline" className="border-amber-400/35 bg-amber-400/10 font-mono text-[11px] text-amber-300">
+                <Badge variant="outline" className="border-amber-400/40 bg-amber-400/15 font-mono text-[11px] text-amber-300">
                   {isZh ? "转身漏记 1 趟" : "1 Missed Turn"}
                 </Badge>
               </motion.div>
@@ -107,23 +108,23 @@ export function InteractiveLapSimulator({ lang }: Props) {
 
         <CardContent className="flex flex-col gap-5">
           <div className="flex items-baseline justify-between gap-3">
-            <div className="flex items-baseline gap-1.5 font-mono text-5xl font-bold tracking-[-0.03em] text-foreground tabular-nums">
+            <div className="flex items-baseline gap-1.5 font-mono text-5xl font-bold tracking-[-0.03em] text-white tabular-nums">
               <AnimatedNumber value={totalDistance} format={formatDist} />
-              <span className="text-xl font-semibold text-muted-foreground">m</span>
+              <span className="text-xl font-semibold text-slate-400">m</span>
             </div>
-            <div className="text-right font-mono text-xs text-muted-foreground tabular-nums">
+            <div className="text-right font-mono text-xs text-slate-400 tabular-nums">
               <div>
                 <AnimatedNumber value={totalLaps} format={formatInt} /> {isZh ? "趟" : "laps"}
               </div>
-              <div className="text-[11px] opacity-75">19:20–20:14</div>
+              <div className="text-[11px] opacity-80">19:20–20:14</div>
             </div>
           </div>
 
-          <Separator />
+          <Separator className="bg-white/10" />
 
           <div className="grid grid-cols-3 gap-3">
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-[11px] text-slate-400">
                 {isZh ? "纯游配速" : "Active Pace"}
               </span>
               <span className="font-mono text-base font-bold text-sky-400 tabular-nums">
@@ -131,27 +132,27 @@ export function InteractiveLapSimulator({ lang }: Props) {
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-[11px] text-slate-400">
                 {isZh ? "纯游时长" : "Swim Time"}
               </span>
-              <span className="font-mono text-base font-bold text-foreground tabular-nums">
+              <span className="font-mono text-base font-bold text-white tabular-nums">
                 41m 36s
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-[11px] text-slate-400">
                 {isZh ? "池边休息" : "Wall Rest"}
               </span>
-              <span className="font-mono text-base font-bold text-foreground/65 tabular-nums">
+              <span className="font-mono text-base font-bold text-slate-300 tabular-nums">
                 12m 24s
               </span>
             </div>
           </div>
 
           {/* Animated per-lap telemetry bar strip */}
-          <div className="flex flex-col gap-2 rounded-xl border border-white/[0.07] bg-black/30 p-3.5">
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-              <span className="flex items-center gap-1.5 font-medium text-foreground/80">
+          <div className="flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+            <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <span className="flex items-center gap-1.5 font-medium text-slate-200">
                 <Activity className="size-3.5 text-sky-400" />
                 {isZh ? "末段每趟遥测" : "Final Laps Telemetry"}
               </span>
@@ -181,12 +182,12 @@ export function InteractiveLapSimulator({ lang }: Props) {
                       <div
                         className={`w-full rounded-sm transition-colors duration-300 ${
                           bar.isNew
-                            ? "bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.5)]"
-                            : "bg-sky-400/70"
+                            ? "bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.55)]"
+                            : "bg-sky-400/80"
                         }`}
                         style={{ height: `${barPx}px` }}
                       />
-                      <span className="font-mono text-[9px] text-muted-foreground tabular-nums">
+                      <span className="font-mono text-[9px] text-slate-400 tabular-nums">
                         #{bar.id}
                       </span>
                     </motion.div>
@@ -197,25 +198,25 @@ export function InteractiveLapSimulator({ lang }: Props) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="font-mono text-[11px] text-emerald-300 tabular-nums">
+            <Badge className="border-white/10 bg-white/10 font-mono text-[11px] text-emerald-300 tabular-nums">
               SWOLF <AnimatedNumber value={swolf} format={formatInt} className="ml-1" /> ↓
             </Badge>
-            <Badge variant="secondary" className="font-mono text-[11px] text-amber-300 tabular-nums">
+            <Badge className="border-white/10 bg-white/10 font-mono text-[11px] text-amber-300 tabular-nums">
               <Flame className="mr-1 size-3" />
               612 kcal
             </Badge>
-            <Badge variant="secondary" className="font-mono text-[11px] text-foreground/80 tabular-nums">
+            <Badge className="border-white/10 bg-white/10 font-mono text-[11px] text-slate-200 tabular-nums">
               DPS {dps} m
             </Badge>
           </div>
         </CardContent>
 
-        <CardFooter className="flex flex-col gap-3 border-t border-white/[0.08] pt-4">
+        <CardFooter className="flex flex-col gap-3 border-t border-white/10 pt-4">
           <div className="flex w-full items-center gap-2">
             <Button
               type="button"
               size="lg"
-              className="flex-1 rounded-full font-semibold"
+              className="flex-1 rounded-full bg-white font-semibold text-slate-950 hover:bg-sky-100"
               disabled={addedLaps >= 3}
               onClick={handleAddLap}
             >
@@ -233,7 +234,7 @@ export function InteractiveLapSimulator({ lang }: Props) {
                 type="button"
                 variant="outline"
                 size="lg"
-                className="rounded-full"
+                className="rounded-full border-white/20 bg-white/10 text-white hover:bg-white/20"
                 onClick={() => setAddedLaps(0)}
                 aria-label={isZh ? "还原原始数据" : "Reset original"}
               >
@@ -242,7 +243,7 @@ export function InteractiveLapSimulator({ lang }: Props) {
               </Button>
             )}
           </div>
-          <div className="flex w-full items-center gap-1.5 text-[11px] text-muted-foreground">
+          <div className="flex w-full items-center gap-1.5 text-[11px] text-slate-400">
             <Sparkles className="size-3 shrink-0 text-sky-400" />
             <span>
               {addedLaps > 0

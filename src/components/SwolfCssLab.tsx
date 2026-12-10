@@ -251,7 +251,7 @@ export function SwolfCssLab({ lang }: Props) {
                     </span>
                   </div>
                 </div>
-                <Badge className="border border-emerald-400/35 bg-emerald-400/15 text-emerald-300">
+                <Badge className="border border-emerald-500/35 bg-emerald-500/12 text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-400/15 dark:text-emerald-300">
                   {gradeInfo.label}
                 </Badge>
               </CardHeader>
@@ -259,9 +259,9 @@ export function SwolfCssLab({ lang }: Props) {
               <CardContent className="flex flex-col gap-5">
                 {/* Visual Efficiency Spectrum Bar */}
                 <div className="flex flex-col gap-2">
-                  <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-400 transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-amber-500 via-sky-500 to-emerald-500 transition-all duration-300"
                       style={{ width: `${swolfAnalysis.efficiencyPercent}%` }}
                     />
                   </div>
@@ -280,7 +280,7 @@ export function SwolfCssLab({ lang }: Props) {
                     <span className="text-xs text-muted-foreground">
                       {isZh ? "等效 100 纯游配速" : "Equivalent /100 Pace"}
                     </span>
-                    <span className="font-mono text-xl font-bold text-sky-400 tabular-nums">
+                    <span className="font-mono text-xl font-bold text-sky-600 tabular-nums dark:text-sky-400">
                       {formatPace(swolfAnalysis.pacePer100Seconds)}
                       <span className="text-xs font-medium text-muted-foreground">{paceUnit}</span>
                     </span>
@@ -296,8 +296,8 @@ export function SwolfCssLab({ lang }: Props) {
                   </div>
                 </div>
 
-                <Alert className="border-white/[0.08] bg-white/[0.03]">
-                  <AlertDescription className="text-xs leading-relaxed text-foreground/80">
+                <Alert className="border-border bg-muted/50">
+                  <AlertDescription className="text-xs leading-relaxed text-foreground/85">
                     {gradeInfo.tip}
                   </AlertDescription>
                 </Alert>
@@ -387,7 +387,7 @@ export function SwolfCssLab({ lang }: Props) {
                   <CardDescription className="text-xs font-semibold">
                     {isZh ? "你的 CSS 阈值配速" : "Your CSS Threshold Pace"}
                   </CardDescription>
-                  <div className="font-mono text-4xl font-extrabold text-sky-400 tabular-nums">
+                  <div className="font-mono text-4xl font-extrabold text-sky-600 tabular-nums dark:text-sky-400">
                     {cssAnalysis.valid ? `${formatPace(cssAnalysis.cssPacePer100Seconds)}/100m` : "—"}
                   </div>
                 </div>
@@ -409,13 +409,13 @@ export function SwolfCssLab({ lang }: Props) {
                           key={z.id}
                           className={`flex flex-col gap-1 rounded-xl border p-3.5 ${
                             isThreshold
-                              ? "border-sky-400/40 bg-sky-400/10"
-                              : "border-white/[0.08] bg-white/[0.02]"
+                              ? "border-sky-500/40 bg-sky-500/10"
+                              : "border-border bg-muted/40"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-semibold text-foreground">{meta.name}</span>
-                            <span className="font-mono text-sm font-bold text-sky-300 tabular-nums">
+                            <span className="font-mono text-sm font-bold text-sky-600 tabular-nums dark:text-sky-300">
                               {formatPace(z.pacePer100Seconds)}
                             </span>
                           </div>

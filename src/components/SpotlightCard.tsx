@@ -12,13 +12,13 @@ interface SpotlightSurfaceProps {
 }
 
 /**
- * High-craft OLED card wrapper with pointer-tracked cyan spotlight (zero React re-renders)
- * and optional subtle rotating BorderBeam accent (disabled under prefers-reduced-motion).
+ * Pointer-tracked cyan refraction spotlight wrapper (zero React re-renders)
+ * and optional rotating BorderBeam accent (disabled under prefers-reduced-motion).
  */
 export function SpotlightSurface({
   children,
   className,
-  spotlightColor = "rgba(56, 189, 248, 0.13)",
+  spotlightColor = "rgba(14, 165, 233, 0.13)",
   borderBeam = false,
 }: SpotlightSurfaceProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -37,20 +37,18 @@ export function SpotlightSurface({
       onMouseMove={handleMouseMove}
       className={cn(
         "group/spotlight relative overflow-hidden rounded-2xl",
-        borderBeam && "p-px",
+        borderBeam && "p-[1.5px]",
         className
       )}
     >
-      {/* Optional rotating 1px light beam along card perimeter */}
       {borderBeam && (
         <div
           aria-hidden="true"
-          className="border-beam-ring pointer-events-none absolute inset-[-120%] opacity-75"
+          className="border-beam-ring pointer-events-none absolute inset-[-120%] opacity-85"
         />
       )}
 
-      <div className={cn("relative h-full w-full overflow-hidden rounded-[15px]", borderBeam && "bg-[#0D1623]")}>
-        {/* Pointer-tracked soft refraction spotlight (never shifts layout or card position) */}
+      <div className={cn("relative h-full w-full overflow-hidden rounded-[15px]", borderBeam && "bg-card")}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover/spotlight:opacity-100"
