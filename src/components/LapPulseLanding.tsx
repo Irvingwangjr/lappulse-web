@@ -19,6 +19,7 @@ import { InteractiveLapSimulator } from "@/components/InteractiveLapSimulator";
 import { PoolCausticsBackdrop } from "@/components/PoolCausticsBackdrop";
 import { SpotlightSurface } from "@/components/SpotlightCard";
 import { SwolfCssLab } from "@/components/SwolfCssLab";
+import { trackEvent } from "@/lib/analytics";
 import {
   Accordion,
   AccordionContent,
@@ -183,6 +184,7 @@ export function LapPulseLanding() {
   }, []);
 
   const startCheckout = async (plan: "pro_yearly" | "pro_lifetime") => {
+    trackEvent("checkout_started", { plan, lang });
     setCheckoutBusy(plan);
     setCheckoutError(null);
     try {
@@ -243,7 +245,11 @@ export function LapPulseLanding() {
               variant="outline"
               size="icon-sm"
               className="rounded-full"
-              onClick={() => setIsDark((d) => !d)}
+              onClick={() => {
+                const next = !isDark;
+                setIsDark(next);
+                trackEvent("theme_toggled", { theme: next ? "dark" : "light" });
+              }}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
               {isDark ? <Sun /> : <Moon />}
@@ -253,7 +259,11 @@ export function LapPulseLanding() {
               variant="outline"
               size="sm"
               className="rounded-full font-mono text-xs"
-              onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+              onClick={() => {
+                const nextLang = lang === "zh" ? "en" : "zh";
+                setLang(nextLang);
+                trackEvent("lang_switched", { lang: nextLang });
+              }}
               aria-label="Switch language"
             >
               {lang === "zh" ? "EN" : "中文"}
@@ -261,6 +271,7 @@ export function LapPulseLanding() {
             <Button
               size="sm"
               className="rounded-full font-semibold"
+              onClick={() => trackEvent("cta_clicked", { target: "testflight", placement: "nav", lang })}
               render={<a href={TESTFLIGHT_URL} target="_blank" rel="noreferrer" />}
             >
               {t.navJoinBeta}
@@ -284,6 +295,7 @@ export function LapPulseLanding() {
               <Button
                 size="lg"
                 className="h-11 rounded-full px-6 text-sm font-bold"
+                onClick={() => trackEvent("cta_clicked", { target: "testflight", placement: "hero", lang })}
                 render={<a href={TESTFLIGHT_URL} target="_blank" rel="noreferrer" />}
               >
                 <Download data-icon="inline-start" />
