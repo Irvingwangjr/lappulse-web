@@ -7,14 +7,13 @@ import {
   Download,
   ExternalLink,
   HeartHandshake,
-  Lock,
   Moon,
   ShieldCheck,
-  SlidersHorizontal,
   Sun,
   Watch,
 } from "lucide-react";
 import { MotionConfig } from "motion/react";
+import { AppleScrollShowcase } from "@/components/AppleScrollShowcase";
 import { GoalPreviewSection } from "@/components/GoalPreviewSection";
 import { InteractiveLapSimulator } from "@/components/InteractiveLapSimulator";
 import { PoolCausticsBackdrop } from "@/components/PoolCausticsBackdrop";
@@ -58,24 +57,6 @@ const COPY = {
     trust1: "iOS 17+ 原生",
     trust2: "100% 本地零账号",
     trust3: "不修改 Apple 健康原数据",
-    pillarsTitle: "为真实泳池场景打磨，不做花哨壳子",
-    pillars: [
-      {
-        icon: Watch,
-        title: "无损补漏趟，全链路实时同步",
-        body: "Apple Watch 转身没记上或误多算一趟？在原记录上叠加修正层，总里程、纯游配速、PR、CSV 与 Garmin .FIT 导出全部自动重算。",
-      },
-      {
-        icon: SlidersHorizontal,
-        title: "月 / 季 / 年全历史随时回看",
-        body: "翻看去年或往季泳训同样流畅，柱状图与达标环实时联动；当月还没下水时一键直达最近一次训练记录。",
-      },
-      {
-        icon: Lock,
-        title: "零账号、零云端上传",
-        body: "你的心率、配速与泳训数据只留在你自己的 iPhone 本地，不注册账号、不传第三方服务器，随时导出标准 CSV / .FIT。",
-      },
-    ],
     payTitle: "支持独立开发 & Web 结账链路",
     paySubtitle:
       "核心记录、Apple 健康同步与单次泳训基础遥测免费使用；Pro 解锁全历史趋势曲线、无限错趟修正与 Garmin .FIT 导出。下方按钮同时演示本项目的 Serverless + Creem MoR 付费回调闭环。",
@@ -130,24 +111,6 @@ const COPY = {
     trust1: "Native iOS 17+",
     trust2: "100% On-Device",
     trust3: "Apple Health Untouched",
-    pillarsTitle: "Engineered for real pool decks, not generic step counters",
-    pillars: [
-      {
-        icon: Watch,
-        title: "Non-destructive lap repair across every chart",
-        body: "Missed a flip turn or got an extra phantom lap? Overlay a clean correction without touching Apple Health—totals, PRs, CSV, and Garmin .FIT update instantly.",
-      },
-      {
-        icon: SlidersHorizontal,
-        title: "Month, Quarter & Year history at a glance",
-        body: "Step back through prior seasons smoothly with synced volume rings and bar charts, plus a 1-tap jump to your latest swim when the current month is empty.",
-      },
-      {
-        icon: Lock,
-        title: "Zero account, zero health cloud uploads",
-        body: "Your heart rate, pace, and lap splits never leave your iPhone. No sign-up walls, and standard CSV / Garmin .FIT export whenever you want your raw data.",
-      },
-    ],
     payTitle: "LapPulse Pro & Live Web Checkout Pipeline",
     paySubtitle:
       "Core logging, Apple Health sync, and recent session telemetry stay open. Pro unlocks full historical trends, unlimited lap repair, and Garmin .FIT export. Buttons below also run our live Serverless + Creem MoR checkout & HMAC webhook flow.",
@@ -358,33 +321,8 @@ export function LapPulseLanding() {
           </div>
         </section>
 
-        {/* Quiet Editorial Pillars (Hairline rows — clean, unboxed, scannable) */}
-        <section className="mt-24 border-t border-border pt-14">
-          <h2 className="max-w-2xl text-2xl font-bold tracking-[-0.02em] text-foreground sm:text-3xl">
-            {t.pillarsTitle}
-          </h2>
-          <div className="mt-8 divide-y divide-border">
-            {t.pillars.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="grid gap-3 py-7 md:grid-cols-12 md:items-baseline md:gap-8"
-                >
-                  <div className="flex items-center gap-3 md:col-span-5">
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-sky-400">
-                      <Icon className="size-4" />
-                    </div>
-                    <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
-                  </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground md:col-span-7">
-                    {item.body}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        {/* Apple-Style Scroll-to-Zoom Telemetry Stage + Sticky Stacked Feature Cards */}
+        <AppleScrollShowcase lang={lang} />
 
         {/* Interactive 4-Goal Adaptive Dashboard Preview */}
         <GoalPreviewSection lang={lang} />
