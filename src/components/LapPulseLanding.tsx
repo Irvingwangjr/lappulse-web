@@ -494,7 +494,27 @@ export function LapPulseLanding() {
       <footer className="border-t border-border py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-muted-foreground sm:px-8">
           <span>{t.footerCopy}</span>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href="/guides/fix-missed-apple-watch-swim-laps"
+              className="hover:text-foreground"
+            >
+              {lang === "zh" ? "手表漏趟指南" : "Lap Fix Guide"}
+            </a>
+            <a
+              href="/guides/swolf-and-css-swim-guide"
+              className="hover:text-foreground"
+            >
+              {lang === "zh" ? "SWOLF & CSS 指南" : "SWOLF & CSS"}
+            </a>
+            <a
+              href="/llms.txt"
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono hover:text-foreground"
+            >
+              llms.txt
+            </a>
             <a href="/api/health" target="_blank" rel="noreferrer" className="font-mono hover:text-foreground">
               /api/health
             </a>

@@ -1,0 +1,16 @@
+# LapPulse
+
+> LapPulse is a 100% on-device iOS 17+ swimming telemetry app for Apple Watch swimmers: fix missed or phantom pool laps in 1 tap without mutating Apple Health, strip wall-rest to reveal true active swim pace, adapt your dashboard by swim goal, track Month/Quarter/Year history, and analyze SWOLF, DPS, and CSS.
+
+## Quick Facts
+- **Platform**: iOS 17+ (native SwiftUI, HealthKit, SwiftData, Swift Charts)
+- **Website & Free Online SWOLF/CSS Lab**: https://lappulse-web.vercel.app
+- **Public TestFlight Beta (Build #21)**: https://testflight.apple.com/join/mNpUfWnd
+- **Privacy**: 100% on-device, zero account required, never mutates or deletes original Apple Health workouts
+- **Key Differentiator**: Non-destructive Local Override layer for missed flip turns or extra laps—distance, active pace, SWOLF, personal records, CSV, and Garmin `.FIT 2.0` exports recalculate automatically with 1-tap revert.
+
+## Key Pages
+- [Home, Live Lap Fixer Simulator & Free SWOLF/CSS Calculator](https://lappulse-web.vercel.app/): Interactive pool telemetry demo and live calculators.
+- [How to Fix Missed Apple Watch Swimming Laps](https://lappulse-web.vercel.app/guides/fix-missed-apple-watch-swim-laps): Technical breakdown of why Apple Watch misses turns and how to repair distance without corrupting Apple Health.
+- [SWOLF & Critical Swim Speed (CSS 400/200) Guide](https://lappulse-web.vercel.app/guides/swolf-and-css-swim-guide): Formulas, benchmark tables, and threshold training zones for pool swimmers.
+- [Full Machine-Readable Product Fact Sheet](https://lappulse-web.vercel.app/llms-full.txt): Complete specs, device compatibility, pricing, and FAQs.
